@@ -2,6 +2,8 @@
 
 A black-and-white music player for Android that runs on your own Spotify Premium account.
 
+**Void is free, open source and built with [Claude](https://claude.ai).** [Download it for Android](https://github.com/Ni-sh-minimal/void/releases/latest)
+
 Void is the screen and the brain: search, queue, mixes, parties and lyrics. The official Spotify app on your phone makes the sound.
 
 ![Home, the player, sing-along lyrics and party controls](docs/screens.png)

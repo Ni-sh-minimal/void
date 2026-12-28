@@ -1,0 +1,4 @@
+package app.lehar;
+import java.io.*;
+class CV { public static void main(String[] z) throws Exception { File d=new File("out/cv/tmp"); for(File f:d.listFiles()==null?new File[0]:d.listFiles()) f.delete(); File f=new File(d,"x_160c"); Covers.store(d,f,new byte[]{1,2,3}); System.out.println((f.length()==3&&d.listFiles().length==1?"ok  ":"FAIL ")+" covers are kept on the phone");
+  String[] y={"https://i.scdn.co/image/a","https://image-cdn-ak.spotifycdn.com/x","https://coverartarchive.org/release/1/front-250","https://ia800.us.archive.org/1.jpg"},n={"http://i.scdn.co/a","https://evil.com/i.scdn.co","https://xscdn.co/a","https://notarchive.org/a"}; boolean ok=true; for(String u:y) ok&=Covers.allowed(u); for(String u:n) ok&=!Covers.allowed(u); System.out.println((ok?"ok  ":"FAIL ")+" only known picture sites"); } }

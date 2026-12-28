@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.lehar" android:versionCode="9" android:versionName="2.4">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
+  <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-feature android:name="android.hardware.faketouch" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+  <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <queries><package android:name="com.spotify.music"/><package android:name="com.spotify.tv.android"/><package android:name="com.google.android.apps.youtube.music"/></queries>
+  <application android:label="Void" android:banner="@drawable/banner" android:icon="@mipmap/ic_launcher" android:theme="@style/App" android:hardwareAccelerated="true" android:allowBackup="true">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|fontScale" android:windowSoftInputMode="adjustResize">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="lehar-login" android:host="callback"/></intent-filter>
+    </activity>
+    <service android:name=".PlayerService" android:exported="false"/>
+    <service android:name=".SleepService" android:exported="false"/>
+    <service android:name=".PartyService" android:exported="false"/>
+    <service android:name=".HoldService" android:exported="false"/>
+    <receiver android:name=".VoidWidget" android:exported="true" android:label="Void player">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+    </receiver>
+  </application>
+</manifest>

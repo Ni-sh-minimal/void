@@ -1,0 +1,10 @@
+# Never publish signing keys
+*.jks
+*.keystore
+*.idsig
+*.apk
+*.exe
+*.syso
+out/
+desktop/ui/
+__pycache__/
